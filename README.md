@@ -1,6 +1,6 @@
-# Qwen3.6-35B-Coding (VuralAI Mod)
+# Qwen3.6-35B-RTX3060-Turbo (by VuralAI)
 
-**Qwen3.6-35B-Coding (VuralAI Mod)**, 20.23 GB boyutundaki 256 uzmanlı (MoE) `Qwen3.6-35B-Coding` modelini **12 GB VRAM'li tüketici ekran kartlarında (ör. RTX 3060)** yüksek hız ve akıl yürütme kalitesini koruyarak çalıştırmak için geliştirilmiş hibrit optimizasyon ve sıkıştırma modudur.
+**Qwen3.6-35B-RTX3060-Turbo (VuralAI)**, 20.23 GB boyutundaki 256 uzmanlı (MoE) `Qwen3.6-35B-Coding` modelini **12 GB VRAM'li tüketici ekran kartlarında (RTX 3060)** yüksek hız (**40.93 t/s üretim, 121.06 t/s prompt**) ve sıfır kalite bozulmasıyla çalıştırmak için geliştirilmiş hibrit optimizasyon ve sıkıştırma sürümüdür.
 
 > **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
 >

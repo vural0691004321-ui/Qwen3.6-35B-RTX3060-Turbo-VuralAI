@@ -1,0 +1,10 @@
+# Model & binary exclusions (do not push large GGUF weights to GitHub)
+*.gguf
+*.bin
+*.safetensors
+*.dat
+*.zip
+llama_cpp/
+__pycache__/
+*.pyc
+.DS_Store

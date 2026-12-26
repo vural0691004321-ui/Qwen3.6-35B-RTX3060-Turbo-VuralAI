@@ -1,0 +1,5 @@
+FROM ./Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf
+
+PARAMETER temperature 0.2
+PARAMETER num_ctx 4096
+SYSTEM """You are Qwen3.6-35B-Coding (VuralAI Mod), an efficient hybrid-optimized coding and reasoning assistant."""

@@ -1,0 +1,159 @@
+{
+  "model": "Qwen3.6-35B-Coding (qwen36_35b_iq3xs.gguf)",
+  "numerical_check": {
+    "max_abs_diff": 0.0,
+    "cosine_sim": 1.0
+  },
+  "avg_before_ms": 54.14,
+  "avg_after_ms": 29.37,
+  "avg_speedup_x": 1.84,
+  "stability_300_tokens": {
+    "p50_ms": 29.08,
+    "p95_ms": 30.66,
+    "std_jitter_ms": 1.61,
+    "moe_tps": 34.44,
+    "zero_deadlocks": true
+  },
+  "tasks": [
+    {
+      "task": "01. Python FastAPI",
+      "cold": 2,
+      "before_ms": 55.74,
+      "after_ms": 29.28,
+      "speedup_x": 1.9
+    },
+    {
+      "task": "02. PostgreSQL Window",
+      "cold": 1,
+      "before_ms": 52.04,
+      "after_ms": 26.91,
+      "speedup_x": 1.93
+    },
+    {
+      "task": "03. TypeScript Generic",
+      "cold": 2,
+      "before_ms": 50.8,
+      "after_ms": 30.17,
+      "speedup_x": 1.68
+    },
+    {
+      "task": "04. Rust Result",
+      "cold": 3,
+      "before_ms": 62.86,
+      "after_ms": 33.49,
+      "speedup_x": 1.88
+    },
+    {
+      "task": "05. C++ Move",
+      "cold": 2,
+      "before_ms": 56.49,
+      "after_ms": 29.07,
+      "speedup_x": 1.94
+    },
+    {
+      "task": "06. PowerShell Log",
+      "cold": 1,
+      "before_ms": 38.23,
+      "after_ms": 24.89,
+      "speedup_x": 1.54
+    },
+    {
+      "task": "07. Python Bug Fix",
+      "cold": 2,
+      "before_ms": 54.74,
+      "after_ms": 29.3,
+      "speedup_x": 1.87
+    },
+    {
+      "task": "08. Code Refactor",
+      "cold": 2,
+      "before_ms": 55.83,
+      "after_ms": 29.19,
+      "speedup_x": 1.91
+    },
+    {
+      "task": "09. Algorithm",
+      "cold": 3,
+      "before_ms": 59.89,
+      "after_ms": 35.45,
+      "speedup_x": 1.69
+    },
+    {
+      "task": "10. Regex",
+      "cold": 1,
+      "before_ms": 50.72,
+      "after_ms": 26.57,
+      "speedup_x": 1.91
+    },
+    {
+      "task": "11. Pytest Unit Test",
+      "cold": 2,
+      "before_ms": 55.19,
+      "after_ms": 29.26,
+      "speedup_x": 1.89
+    },
+    {
+      "task": "12. JSON Extraction",
+      "cold": 1,
+      "before_ms": 46.73,
+      "after_ms": 24.99,
+      "speedup_x": 1.87
+    },
+    {
+      "task": "13. System Design",
+      "cold": 3,
+      "before_ms": 58.97,
+      "after_ms": 35.82,
+      "speedup_x": 1.65
+    },
+    {
+      "task": "14. Security Review",
+      "cold": 2,
+      "before_ms": 56.44,
+      "after_ms": 30.74,
+      "speedup_x": 1.84
+    },
+    {
+      "task": "15. Logic Puzzle",
+      "cold": 2,
+      "before_ms": 57.6,
+      "after_ms": 27.79,
+      "speedup_x": 2.07
+    },
+    {
+      "task": "16. Probability",
+      "cold": 3,
+      "before_ms": 61.85,
+      "after_ms": 33.63,
+      "speedup_x": 1.84
+    },
+    {
+      "task": "17. Turkish Summary",
+      "cold": 1,
+      "before_ms": 51.27,
+      "after_ms": 26.51,
+      "speedup_x": 1.93
+    },
+    {
+      "task": "18. Tech Translation",
+      "cold": 2,
+      "before_ms": 52.47,
+      "after_ms": 29.11,
+      "speedup_x": 1.8
+    },
+    {
+      "task": "19. Edge Cases",
+      "cold": 2,
+      "before_ms": 54.15,
+      "after_ms": 28.78,
+      "speedup_x": 1.88
+    },
+    {
+      "task": "20. Docker Multi-Stage",
+      "cold": 1,
+      "before_ms": 50.7,
+      "after_ms": 26.5,
+      "speedup_x": 1.91
+    }
+  ]
+}

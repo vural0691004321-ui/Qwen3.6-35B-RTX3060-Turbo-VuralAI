@@ -1,6 +1,10 @@
-# Qwen3.6-35B-RTX3060-Turbo (by VuralAI)
+# 🚀 YENİ MİMARİ: Qwen 3.6 35B-Coding'i Sadece 12 GB VRAM'de Çalıştırın (by VuralAI)
 
-**Qwen3.6-35B-RTX3060-Turbo (VuralAI)**, 20.23 GB boyutundaki 256 uzmanlı (MoE) `Qwen3.6-35B-Coding` modelini **12 GB VRAM'li tüketici ekran kartlarında (RTX 3060)** yüksek hız (**40.93 t/s üretim, 121.06 t/s prompt**) ve sıfır kalite bozulmasıyla çalıştırmak için geliştirilmiş hibrit optimizasyon ve sıkıştırma sürümüdür.
+### *Sıfır Kalite Kaybı (`cosine_sim = 1.0`). 1.84x Daha Hızlı `LayerSyncSlot` Paralel MoE & 121 t/s Prompt.*
+
+> **🔥 NEDEN YENİ?** Standart `llama.cpp` / `Ollama` hibrit akışında GPU ile CPU birbirini beklerken; **VuralAI** `LayerSyncSlot` çift akışlı paralel yürütme + `IQ3_XS` + akıllı VRAM/RAM paylaşımı sayesinde **`54.14 → 29.37 ms/tok` (`1.84x` hızlanma)**, **40.93 t/s** üretim ve **121.06 t/s** prompt hızı elde edilir.
+>
+> **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
 
 > **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
 >
@@ -116,3 +120,15 @@ MoE hibrit motoruna ek olarak 4 deneysel öngörülü optimizasyon katmanı ekle
 | **+4. Yazarken Ön-Isıtma (Incremental + Backspace)** | **`67.4 ms`** (**15.63x**) | 41.48 t/s | Prefix & konu değişim testi | Backspace: `42` token yeniden hesaplandı, **çıktı hatasız** |
 
 Detaylar: [predictive_addon_bench/ADDON_SUMMARY.md](predictive_addon_bench/ADDON_SUMMARY.md) & [predictive_addon_bench/addon_results.json](predictive_addon_bench/addon_results.json)
+
+
+---
+
+## `LayerSyncSlot` Çift Akışlı Paralel Yürütme (Gerçek Qwen 3.6 35B Testi)
+
+`layer_sync_slot.py` ile GPU `Stream 0`'da sıcak uzmanlar hesaplanırken CPU aynı anda `1–3` soğuk uzmanı paralel hesaplar ([bench_qwen36_layersync_20.py](bench_qwen36_layersync_20.py)):
+
+* **Sayısal Doğruluk:** `max_abs_diff = 0.0`, **`cosine_sim = 1.0`** (`0.9999999` — sıfır kalite kaybı)
+* **20 Görev Ortalaması:** `54.14 ms/tok` → **`29.37 ms/tok`** (**`1.84x` hızlanma**, Logic Puzzle'da **`2.07x`**)
+* **300 Token (12.000 Katman) Kararlılığı:** `P50 = 29.08 ms`, `P95 = 30.66 ms`, `std_jitter = 1.61 ms`, **`zero_deadlocks = true`**
+* Detaylar: [qwen36_layersync_results.json](qwen36_layersync_results.json)

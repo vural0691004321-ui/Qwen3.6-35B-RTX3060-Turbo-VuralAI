@@ -3,6 +3,8 @@
 **Qwen3.6-35B-Coding (VuralAI Mod)**, 20.23 GB boyutundaki 256 uzmanlı (MoE) `Qwen3.6-35B-Coding` modelini **12 GB VRAM'li tüketici ekran kartlarında (ör. RTX 3060)** yüksek hız ve akıl yürütme kalitesini koruyarak çalıştırmak için geliştirilmiş hibrit optimizasyon ve sıkıştırma modudur.
 
 > **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
+>
+> **Hazır Model İndirme (Hugging Face - 13.48 GB):** [vural6634/Qwen3.6-35B-Coding-VuralAI-Mod](https://huggingface.co/vural6634/Qwen3.6-35B-Coding-VuralAI-Mod) (`Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf`)
 
 ---
 

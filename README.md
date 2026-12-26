@@ -5,6 +5,8 @@
 > **🔥 NEDEN YENİ?** Standart `llama.cpp` / `Ollama` hibrit akışında GPU ile CPU birbirini beklerken; **VuralAI** `LayerSyncSlot` çift akışlı paralel yürütme + `IQ3_XS` + akıllı VRAM/RAM paylaşımı sayesinde **`54.14 → 29.37 ms/tok` (`1.84x` hızlanma)**, **40.93 t/s** üretim ve **121.06 t/s** prompt hızı elde edilir.
 >
 > **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
+>
+> **⚡ Tek Tıkla / Sıfır Müdahale Kurulum (Ollama Gerektirmez):** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve `13.48 GB` modeli otomatik indirir, yolları ayarlar ve `http://127.0.0.1:8095` üzerinde sunucuyu başlatır.
 
 > **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
 >

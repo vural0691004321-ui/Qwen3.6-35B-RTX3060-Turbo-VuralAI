@@ -5,6 +5,8 @@
 *.dat
 *.zip
 llama_cpp/
+runtime/
+models/
 __pycache__/
 *.pyc
 .DS_Store

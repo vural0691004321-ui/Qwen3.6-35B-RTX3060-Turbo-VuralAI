@@ -82,12 +82,13 @@ python vuralai_mod.py --model C:\model_lab\qwen36_35b_iq3xs.gguf --prompt "Pytho
 
 Script, GPU'nun boş VRAM miktarını ve GGUF katman yapısını okuyarak en uygun `-ot` (VRAM/RAM katman paylaşımı) ve `-ctk q8_0 -ctv q8_0` parametrelerini otomatik hesaplar.
 
-### 2. Ollama ile Kullanım (`Modelfile.VuralAI-Mod`)
+### 2. Tek Tıkla Kendi Motoruyla Çalıştırma (Ollama Gerektirmez)
 
 ```bash
-ollama create qwen3.6-35b-coding-vuralai-mod -f Modelfile.VuralAI-Mod
-ollama run qwen3.6-35b-coding-vuralai-mod
+# Windows: start_vuralai.bat dosyasına çift tıklayın veya:
+python setup_and_run.py
 ```
+`setup_and_run.py`, Ollama olmadan doğrudan kendi CUDA `llama-server` motorunu ve `Biome-176` (`9.66 GB`, %100 VRAM) modelini indirip `http://127.0.0.1:8095` üzerinde OpenAI uyumlu API + Web UI olarak başlatır.
 
 ### 3. Kendi Modelini `VuralAI Mod` Formatına Dönüştürme
 

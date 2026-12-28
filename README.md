@@ -1,4 +1,8 @@
-# 🚀 YENİ MİMARİ: Qwen 3.6 35B-Coding'i Sadece 12 GB VRAM'de Çalıştırın (by VuralAI)
+# Qwen3.6-35B-Coding on 12 GB VRAM: GGUF for llama.cpp and RTX 3060 | VuralAI
+
+**English:** Run Qwen3.6-35B-Coding locally on a 12 GB GPU (tested on an RTX 3060 with 32 GB RAM) with a 3-bit IQ3_XS GGUF and llama.cpp. No Ollama needed. Free for noncommercial use only.
+
+**Türkçe:** Qwen3.6-35B-Coding'i 12 GB VRAM'li ekran kartında yerel olarak çalıştırın.
 
 ### *v2.0 Güncellemesi (`Biome-176 + Arı Kovanı Top-6`): `9.66 GB` (%100 12 GB VRAM İçi) → **92.94 t/s** Üretim & **408.21 t/s** Prompt!*
 
@@ -141,3 +145,11 @@ Detaylar: [predictive_addon_bench/ADDON_SUMMARY.md](predictive_addon_bench/ADDON
 * **20 Görev Ortalaması:** `54.14 ms/tok` → **`29.37 ms/tok`** (**`1.84x` hızlanma**, Logic Puzzle'da **`2.07x`**)
 * **300 Token (12.000 Katman) Kararlılığı:** `P50 = 29.08 ms`, `P95 = 30.66 ms`, `std_jitter = 1.61 ms`, **`zero_deadlocks = true`**
 * Detaylar: [qwen36_layersync_results.json](qwen36_layersync_results.json)
+
+---
+
+## License / Lisans
+
+Noncommercial use only: [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial license: [www.vuralai.com](https://www.vuralai.com). The base model stays under Apache 2.0: [NOTICE](NOTICE), [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Ticari kullanım kapalıdır. Ticari lisans için: [www.vuralai.com](https://www.vuralai.com). Ana model Apache 2.0 lisansında kalır.

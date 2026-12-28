@@ -1,16 +1,22 @@
 # 🚀 YENİ MİMARİ: Qwen 3.6 35B-Coding'i Sadece 12 GB VRAM'de Çalıştırın (by VuralAI)
 
-### *Sıfır Kalite Kaybı (`cosine_sim = 1.0`). 1.84x Daha Hızlı `LayerSyncSlot` Paralel MoE & 121 t/s Prompt.*
+### *v2.0 Güncellemesi (`Biome-176 + Arı Kovanı Top-6`): `9.66 GB` (%100 12 GB VRAM İçi) → **92.94 t/s** Üretim & **408.21 t/s** Prompt!*
 
-> **🔥 NEDEN YENİ?** Standart `llama.cpp` / `Ollama` hibrit akışında GPU ile CPU birbirini beklerken; **VuralAI** `LayerSyncSlot` çift akışlı paralel yürütme + `IQ3_XS` + akıllı VRAM/RAM paylaşımı sayesinde **`54.14 → 29.37 ms/tok` (`1.84x` hızlanma)**, **40.93 t/s** üretim ve **121.06 t/s** prompt hızı elde edilir.
->
+> **🔥 v2.0 ATILIMI (20 Görevlik Gerçek Test — [benchmark_qwen36_biome176_results.md](benchmark_qwen36_biome176_results.md)):**
+> `VuralAI IQ3_XS` (`13.48 GB`) üzerine **Yunus/Bukalemun Expert Hibernasyonu (`256 → 176` expert, %97.6 aktivasyon kapsama)** ve **Arı Kovanı (`Top-8 → Top-6` routing)** uygulanarak boyut **`9.66 GB`**'a indirildi. Modelin **%100'ü RTX 3060 12 GB VRAM içine** sığdığı için CPU/RAM offload sıfırlandı:
+> - **Orijinal `Q4_K_M` (`20.23 GB`):** `30.67 t/s` üretim | `86.85 t/s` prompt | `18.42 s` yükleme
+> - **v1.0 `VuralAI IQ3_XS` (`13.48 GB`):** `40.93 t/s` *(güncel motorda `50.76 t/s`)* | `121.06 t/s` prompt | `11.06 s` yükleme
+> - **v2.0 `Biome-176` (`9.66 GB`, %100 VRAM):** **`84.98 t/s`** üretim | **`331.79 t/s`** prompt | `4.25 s` yükleme
+> - **v2.0 `Biome-176 + Arı Kovanı Top-6` (`9.66 GB`, %100 VRAM):** **`92.94 t/s`** (**Orijinale göre `3.03x`**) | **`408.21 t/s`** prompt (Türkçe özette `844.76 t/s`) | **`2.70 s`** yükleme
+> *(Not: `16. Probability` gibi saf olasılık sorularında tam 256 expert hassasiyeti isteyenler `python setup_and_run.py --v1` ile v1.0 sürümünü kullanabilir.)*
+
 > **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
 >
-> **⚡ Tek Tıkla / Sıfır Müdahale Kurulum (Ollama Gerektirmez):** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve `13.48 GB` modeli otomatik indirir, yolları ayarlar ve `http://127.0.0.1:8095` üzerinde sunucuyu başlatır.
+> **⚡ Tek Tıkla / Sıfır Müdahale Kurulum (Ollama Gerektirmez):** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve `9.66 GB` modeli otomatik indirir, yolları ayarlar ve `http://127.0.0.1:8095` üzerinde sunucuyu başlatır.
 
-> **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
+> **Not:** Bu depo, **VuralAI Mod** optimizasyon araçlarını, sıkıştırma tarifini, 20 görevli benchmark scriptlerini ve gerçek donanım sonuçlarını içerir. Temel model ağırlıkları orijinal **Qwen3.6-35B-Coding** lisansına tabidir.
 >
-> **Hazır Model İndirme (Hugging Face - 13.48 GB):** [vural6634/Qwen3.6-35B-Coding-VuralAI-Mod](https://huggingface.co/vural6634/Qwen3.6-35B-Coding-VuralAI-Mod) (`Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf`)
+> **Hazır Model İndirme (Hugging Face):** [vural6634/Qwen3.6-35B-Coding-VuralAI-Mod](https://huggingface.co/vural6634/Qwen3.6-35B-Coding-VuralAI-Mod) (`qwen36_35b_biome176_iq3xs.gguf` `9.66 GB` ve `Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf` `13.48 GB`)
 
 ---
 

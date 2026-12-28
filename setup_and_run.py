@@ -1,16 +1,28 @@
-"""One-Click Auto-Setup & Launcher for Qwen3.6-35B-RTX3060-Turbo-VuralAI (No Ollama Needed)."""
+"""One-Click Auto-Setup & Launcher for Qwen3.6-35B-RTX3060-Turbo-VuralAI (No Ollama Needed).
+
+Supports:
+  - Default (v2.0): Biome-176 + Beehive Top-6 (9.66 GB, 100% 12GB VRAM, ~92.9 t/s)
+  - --v1          : VuralAI Mod IQ3_XS Hybrid (13.48 GB, ~50.8 t/s)
+"""
 
 import json
 import os
 import shutil
 import subprocess
+import sys
 import urllib.request
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RUNTIME_DIR = os.path.join(ROOT, "runtime")
 MODEL_DIR = os.path.join(ROOT, "models")
-MODEL_NAME = "Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf"
+
+USE_V1 = "--v1" in sys.argv
+MODEL_NAME = (
+    "Qwen3.6-35B-Coding-IQ3_XS-VuralAI-Mod.gguf"
+    if USE_V1
+    else "qwen36_35b_biome176_iq3xs.gguf"
+)
 MODEL_URL = f"https://huggingface.co/vural6634/Qwen3.6-35B-Coding-VuralAI-Mod/resolve/main/{MODEL_NAME}"
 
 
@@ -55,23 +67,27 @@ def download_llama_cpp_cuda() -> str:
 
 
 def ensure_model() -> str:
-    for local in [os.path.join(MODEL_DIR, MODEL_NAME), r"C:\model_lab\qwen36_35b_iq3xs.gguf"]:
-        if os.path.isfile(local) and os.path.getsize(local) > 10_000_000_000:
+    local_alt = r"C:\model_lab\qwen36_35b_iq3xs.gguf" if USE_V1 else r"C:\model_lab\qwen36_35b_biome176_iq3xs.gguf"
+    min_bytes = 10_000_000_000 if USE_V1 else 8_000_000_000
+    for local in [os.path.join(MODEL_DIR, MODEL_NAME), local_alt]:
+        if os.path.isfile(local) and os.path.getsize(local) > min_bytes:
             return local
     os.makedirs(MODEL_DIR, exist_ok=True)
     dest = os.path.join(MODEL_DIR, MODEL_NAME)
-    print(f"[2/2] Downloading {MODEL_NAME} (13.48 GB, resumable)...")
+    size_label = "13.48 GB" if USE_V1 else "9.66 GB"
+    print(f"[2/2] Downloading {MODEL_NAME} ({size_label}, resumable)...")
     subprocess.check_call(["curl.exe", "-L", "-C", "-", "-o", dest, MODEL_URL])
     return dest
 
 
 def main() -> int:
-    print("=== Qwen3.6-35B-RTX3060-Turbo Standalone Launcher (No Ollama Required) ===")
+    mode = "v1 (13.48 GB Hybrid)" if USE_V1 else "v2 Biome-176 + Top-6 (9.66 GB, 100% VRAM)"
+    print(f"=== Qwen3.6-35B-RTX3060-Turbo Standalone Launcher [{mode}] (No Ollama) ===")
     llama_bin = find_llama_server() or download_llama_cpp_cuda()
     gguf_path = ensure_model()
     print(f"Engine Binary : {llama_bin}")
     print(f"Model Weights : {gguf_path}")
-    print("Starting OpenAI-compatible server on http://127.0.0.1:8095 ...")
+    print("Starting OpenAI-compatible server & Web UI on http://127.0.0.1:8095 ...")
     cmd = [
         llama_bin,
         "-m",
@@ -80,8 +96,6 @@ def main() -> int:
         "99",
         "--load-mode",
         "none",
-        "-ot",
-        r"blk\.(3[1-8])\.ffn_.*_exps\.=CPU",
         "-c",
         "4096",
         "-t",
@@ -90,13 +104,17 @@ def main() -> int:
         "q8_0",
         "-ctv",
         "q8_0",
-        "--override-kv",
-        "qwen35moe.nextn_predict_layers=int:0",
+        "-fa",
+        "on",
         "--host",
         "127.0.0.1",
         "--port",
         "8095",
     ]
+    if USE_V1:
+        cmd += ["-ot", r"blk\.(3[1-8])\.ffn_.*_exps\.=CPU", "--override-kv", "qwen35moe.nextn_predict_layers=int:0"]
+    else:
+        cmd += ["--override-kv", "qwen35moe.nextn_predict_layers=int:0,qwen35moe.expert_used_count=int:6"]
     return subprocess.call(cmd)
 
 
